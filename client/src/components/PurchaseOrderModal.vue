@@ -287,9 +287,12 @@ const submit = async () => {
       // The dashboard's has_purchase_order was stale (PO made elsewhere); let the
       // parent mark the row and switch to view mode instead of retrying forever
       emit('po-exists', itemId)
-    } else if (status === 422) submitError.value = t('purchaseOrder.errors.invalidInput')
-    else submitError.value = t('purchaseOrder.errors.generic')
-    console.error('Failed to create purchase order', err)
+    } else {
+      if (status === 422) submitError.value = t('purchaseOrder.errors.invalidInput')
+      else submitError.value = t('purchaseOrder.errors.generic')
+      // A 409 is an expected, fully handled outcome; only log unexpected failures
+      console.error('Failed to create purchase order', err)
+    }
   } finally {
     submitting.value = false
   }

@@ -565,6 +565,10 @@ export default {
     const loadData = async () => {
       try {
         loading.value = true
+        // Clear any error from a previous failed load (e.g. backend not up yet);
+        // the template shows the error branch while it is set, so a later
+        // successful reload would otherwise stay hidden behind the old banner.
+        error.value = null
         const filters = getCurrentFilters()
 
         const [summaryData, ordersData, inventoryData, backlogData] = await Promise.all([
